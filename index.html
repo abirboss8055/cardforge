@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CardForge | Animated Event & Offer Card Studio</title>
+    <meta name="description" content="Create and share animated greeting cards, countdowns, and promotional offer cards directly in your browser. Zero uploads, zero sign-ups.">
+    <meta property="og:title" content="CardForge | Animated Greeting Card">
+    <meta property="og:description" content="Tap to open an animated greeting card made with CardForge.">
+    <meta property="og:type" content="website">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+<body class="min-h-screen antialiased selection:bg-[#FFC93C] selection:text-[#2B2D31]">
+    <!-- STUDIO VIEW -->
+    <div id="studio-view" class="max-w-7xl mx-auto px-4 sm:px-6 py-7">
+        <header class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#383A40] pb-5 mb-6">
+            <div>
+                <div class="inline-flex items-center gap-2 bg-[#232529] border border-[#383A40] rounded-full px-3 py-1 mb-2.5">
+                    <span class="bg-[#D9DADC] text-[#2B2D31] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">EVERGREEN</span>
+                    <span id="next-event-banner" class="text-xs text-[#D9DADC]">Loading upcoming events...</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+                    Card<span class="bg-[#FFC93C] text-[#2B2D31] px-2 py-0.5 rounded-md ml-0.5">Forge</span>
+                </h1>
+                <p class="text-[#94969C] mt-1.5 text-sm sm:text-base">
+                    Build animated greeting cards and flash-sale visuals for every upcoming event. Share via magic link, PNG, WebP, or video loop.
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+                <button id="btn-preview-reveal" type="button" class="px-3.5 py-2 rounded-lg bg-[#232529] hover:bg-[#383A40] border border-[#383A40] text-[#D9DADC] font-semibold transition-colors">
+                    Preview Reveal
+                </button>
+                <span id="status-badge" class="bg-[#232529] border border-[#383A40] px-3 py-2 rounded-lg text-[#FFC93C] font-semibold">Ready</span>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Left Column: Controls -->
+            <div class="lg:col-span-7 space-y-5">
+                <!-- 1. Event Selector -->
+                <section class="bg-[#232529] border border-[#383A40] rounded-xl p-5 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="text-xs font-bold uppercase tracking-wider text-white">1. Event &amp; Occasion</h2>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" data-filter="upcoming" class="ev-filter-btn px-2.5 py-1 rounded-md bg-[#FFC93C] text-[#2B2D31] text-[11px] font-bold transition-colors">Calendar</button>
+                            <button type="button" data-filter="evergreen" class="ev-filter-btn px-2.5 py-1 rounded-md bg-[#1E2024] hover:bg-[#383A40] border border-[#383A40] text-[#D9DADC] text-[11px] font-semibold transition-colors">Anytime</button>
+                        </div>
+                    </div>
+                    <div id="event-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                </section>
+
+                <!-- 2. Card Content & Mode -->
+                <section class="bg-[#232529] border border-[#383A40] rounded-xl p-5 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#383A40] pb-3.5">
+                        <h2 class="text-xs font-bold uppercase tracking-wider text-white">2. Card Message</h2>
+                        <div class="inline-flex bg-[#1E2024] border border-[#383A40] rounded-lg p-0.5">
+                            <button type="button" data-mode="personal" class="mode-btn px-3 py-1 rounded-md bg-[#FFC93C] text-[#2B2D31] text-xs font-bold transition-colors">Greeting</button>
+                            <button type="button" data-mode="promo" class="mode-btn px-3 py-1 rounded-md text-[#D9DADC] hover:text-white text-xs font-semibold transition-colors">Store Promo</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div class="sm:col-span-2">
+                            <label for="in-title" class="block text-[11px] font-semibold uppercase tracking-wider text-[#94969C] mb-1">Headline (Supports English &amp; Bengali)</label>
+                            <input id="in-title" type="text" maxlength="60" class="w-full bg-[#1E2024] border border-[#383A40] rounded-lg px-3.5 py-2 text-sm text-white placeholder-[#94969C] focus:outline-none focus:border-[#FFC93C]" />
+                        </div>
+
+                        <div>
+                            <label id="lbl-to" for="in-to" class="block text-[11px] font-semibold uppercase tracking-wider text-[#94969C] mb-1">Recipient (To)</label>
+                            <input id="in-to" type="text" maxlength="40" placeholder="Friends & Family" class="w-full bg-[#1E2024] border border-[#383A40] rounded-lg px-3.5 py-2 text-sm text-white placeholder-[#94969C] focus:outline-none focus:border-[#FFC93C]" />
+                        </div>
+
+                        <div>
+                            <label id="lbl-from" for="in-from" class="block text-[11px] font-semibold uppercase tracking-wider text-[#94969C] mb-1">Sender (From)</label>
+                            <input id="in-from" type="text" maxlength="40" placeholder="Abir" class="w-full bg-[#1E2024] border border-[#383A40] rounded-lg px-3.5 py-2 text-sm text-white placeholder-[#94969C] focus:outline-none focus:border-[#FFC93C]" />
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label for="in-message" class="block text-[11px] font-semibold uppercase tracking-wider text-[#94969C] mb-1">Message</label>
+                            <textarea id="in-message" rows="3" maxlength="220" class="w-full bg-[#1E2024] border border-[#383A40] rounded-lg px-3.5 py-2 text-sm text-white placeholder-[#94969C] focus:outline-none focus:border-[#FFC93C]"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Promo Fields -->
+                    <div id="promo-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-3 border-t border-[#383A40]">
+                        <div>
+                            <label for="in-coupon" class="block text-[11px] font-semibold uppercase tracking-wider text-[#94969C] mb-1">Coupon / Offer Code</label>
+                            <input id="in-coupon" type="text" maxlength="24" placeholder="NEWYEAR27" class="w-full bg-[#1E2024] border border-[#383A40] rounded-lg px-3.5 py-2 text-sm font-mono uppercase text-[#FFC93C] placeholder-[#94969C] focus:outline-none focus:border-[#FFC93C]" />
+                        </div>
+                        <div>
+                            <label for="in-cta" class="block text-[11px] font-semibold uppercase tracking-wider text-[#94969C] mb-1">CTA Pill Text</label>
+                            <input id="in-cta" type="text" maxlength="26" placeholder="SHOP NOW" class="w-full bg-[#1E2024] border border-[#383A40] rounded-lg px-3.5 py-2 text-sm text-white placeholder-[#94969C] focus:outline-none focus:border-[#FFC93C]" />
+                        </div>
+                        <div class="sm:col-span-2 flex flex-wrap items-center gap-3">
+                            <input id="in-logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" />
+                            <button id="btn-upload-logo" type="button" class="px-4 py-2 rounded-lg bg-[#1E2024] hover:bg-[#383A40] border border-dashed border-[#383A40] hover:border-[#FFC93C] text-xs font-semibold text-[#D9DADC] transition-colors">
+                                Upload Brand Logo (PNG / SVG)
+                            </button>
+                            <button id="btn-remove-logo" type="button" class="hidden text-xs font-mono text-[#FFC93C] hover:underline">Remove Logo</button>
+                            <span class="text-[11px] text-[#94969C]">Shown in PNG, WebP, and video exports.</span>
+                        </div>
+                    </div>
+
+                    <!-- Countdown Row -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-3 border-t border-[#383A40] items-end">
+                        <label class="flex items-center gap-2.5 cursor-pointer bg-[#1E2024] border border-[#383A40] rounded-lg px-3 py-2.5">
+                            <input id="in-show-countdown" type="checkbox" checked />
+                            <span class="text-xs text-[#D9DADC]">Show Live Countdown Timer</span>
+                        </label>
+                        <div>
+                            <label for="in-date" class="block text-[11px] font-semibold uppercase tracking-wider text-[#94969C] mb-1">Target Date</label>
+                            <input id="in-date" type="date" class="w-full bg-[#1E2024] border border-[#383A40] rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-[#FFC93C]" />
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Visual Style & Format -->
+                <section class="bg-[#232529] border border-[#383A40] rounded-xl p-5 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="text-xs font-bold uppercase tracking-wider text-white">3. Format, Theme &amp; Animation</h2>
+                        <button id="btn-reset-theme" type="button" class="text-[11px] font-mono text-[#94969C] hover:text-[#FFC93C]">Reset Preset Colors</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <span class="block text-[11px] font-semibold uppercase tracking-wider text-[#94969C] mb-1.5">Aspect Ratio</span>
+                            <div class="grid grid-cols-3 gap-1.5">
+                                <button type="button" data-ratio="1:1" class="ratio-btn py-2 rounded-lg bg-[#FFC93C] text-[#2B2D31] text-xs font-bold transition-colors">1:1 Post</button>
+                                <button type="button" data-ratio="9:16" class="ratio-btn py-2 rounded-lg bg-[#1E2024] hover:bg-[#383A40] border border-[#383A40] text-[#D9DADC] text-xs font-semibold transition-colors">9:16 Story</button>
+                                <button type="button" data-ratio="16:9" class="ratio-btn py-2 rounded-lg bg-[#1E2024] hover:bg-[#383A40] border border-[#383A40] text-[#D9DADC] text-xs font-semibold transition-colors">16:9 Wide</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="in-effect" class="block text-[11px] font-semibold uppercase tracking-wider text-[#94969C] mb-1.5">Particle Animation</label>
+                            <select id="in-effect" class="w-full bg-[#1E2024] border border-[#383A40] rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[#FFC93C]"></select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="bg-[#1E2024] border border-[#383A40] rounded-lg p-2.5">
+                            <label for="in-bg1" class="block text-[10px] font-semibold uppercase text-[#94969C] mb-1.5">Top BG</label>
+                            <div class="flex items-center gap-2">
+                                <input id="in-bg1" type="color" class="w-8 h-7" />
+                                <span id="lbl-bg1" class="text-[11px] font-mono text-white hidden sm:inline"></span>
+                            </div>
+                        </div>
+                        <div class="bg-[#1E2024] border border-[#383A40] rounded-lg p-2.5">
+                            <label for="in-bg2" class="block text-[10px] font-semibold uppercase text-[#94969C] mb-1.5">Bottom BG</label>
+                            <div class="flex items-center gap-2">
+                                <input id="in-bg2" type="color" class="w-8 h-7" />
+                                <span id="lbl-bg2" class="text-[11px] font-mono text-white hidden sm:inline"></span>
+                            </div>
+                        </div>
+                        <div class="bg-[#1E2024] border border-[#383A40] rounded-lg p-2.5">
+                            <label for="in-accent" class="block text-[10px] font-semibold uppercase text-[#94969C] mb-1.5">Accent</label>
+                            <div class="flex items-center gap-2">
+                                <input id="in-accent" type="color" class="w-8 h-7" />
+                                <span id="lbl-accent" class="text-[11px] font-mono text-white hidden sm:inline"></span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: Live Preview & Export -->
+            <aside class="lg:col-span-5 lg:sticky lg:top-6 space-y-4">
+                <section class="bg-[#232529] border border-[#383A40] rounded-xl p-5 flex flex-col items-center">
+                    <div class="w-full flex items-center justify-between mb-3.5">
+                        <span class="text-xs font-bold uppercase tracking-wider text-white">Live Animated Preview</span>
+                        <span id="ratio-meta" class="text-[11px] font-mono text-[#94969C]">1080x1080</span>
+                    </div>
+
+                    <div id="studio-canvas-slot" class="w-full bg-[#1E2024] border border-[#383A40] rounded-xl p-3 flex items-center justify-center min-h-[300px]">
+                        <canvas id="card-canvas" width="1080" height="1080" class="rounded-lg shadow-2xl max-w-full max-h-[480px] w-auto h-auto block"></canvas>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="w-full mt-4 pt-4 border-t border-[#383A40] space-y-2.5">
+                        <button id="btn-copy-link" type="button" class="w-full px-4 py-2.5 rounded-lg bg-[#FFC93C] hover:bg-[#FFD566] text-[#2B2D31] text-xs font-extrabold uppercase tracking-wider transition-colors">
+                            Copy Magic Share Link
+                        </button>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button id="btn-dl-png" type="button" class="px-3 py-2.5 rounded-lg bg-[#2B2D31] hover:bg-[#383A40] border border-[#383A40] text-white text-xs font-bold transition-colors">
+                                Download PNG
+                            </button>
+                            <button id="btn-dl-webp" type="button" class="px-3 py-2.5 rounded-lg bg-[#2B2D31] hover:bg-[#383A40] border border-[#383A40] text-white text-xs font-bold transition-colors">
+                                Download WebP
+                            </button>
+                        </div>
+
+                        <button id="btn-record-video" type="button" class="w-full px-4 py-2.5 rounded-lg bg-[#1E2024] hover:bg-[#383A40] border border-[#383A40] text-[#FFC93C] text-xs font-bold uppercase tracking-wider transition-colors">
+                            Export 6s Animated Video
+                        </button>
+
+                        <div id="share-url-box" class="hidden pt-1">
+                            <input id="share-url-input" type="text" readonly class="w-full bg-[#1E2024] border border-[#383A40] rounded-lg px-3 py-1.5 text-[11px] font-mono text-[#D9DADC] focus:outline-none" />
+                        </div>
+                        <p id="export-note" class="text-[11px] text-[#94969C] text-center leading-snug">
+                            Records MP4 where supported or WebM in Chromium/Firefox. Magic links encode text and theme with no server storage.
+                        </p>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </div>
+
+    <!-- RECEIVER / REVEAL VIEW -->
+    <div id="receiver-view" class="hidden min-h-screen flex flex-col items-center justify-center p-4 sm:p-8 relative overflow-hidden">
+        <!-- Curtain Overlay -->
+        <div id="reveal-curtain" class="fixed inset-0 z-30 flex items-center justify-center p-6 bg-[#1E2024]/96 backdrop-blur-md">
+            <div class="envelope-card max-w-md w-full bg-[#232529] border border-[#383A40] rounded-2xl p-8 text-center space-y-5 shadow-2xl">
+                <div class="mx-auto w-14 h-14 rounded-full bg-[#FFC93C] text-[#2B2D31] flex items-center justify-center font-extrabold text-sm tracking-widest seal-pulse">
+                    OPEN
+                </div>
+                <div>
+                    <p id="reveal-eyebrow" class="text-xs font-mono uppercase tracking-[0.2em] text-[#FFC93C]">Special Greeting</p>
+                    <h2 id="reveal-to" class="mt-2 text-2xl sm:text-3xl font-extrabold text-white">For You</h2>
+                    <p id="reveal-from" class="mt-1.5 text-sm text-[#94969C]">Sent via CardForge</p>
+                </div>
+                <button id="btn-open-card" type="button" class="w-full px-6 py-3 rounded-xl bg-[#FFC93C] hover:bg-[#FFD566] text-[#2B2D31] text-sm font-extrabold uppercase tracking-wider transition-colors">
+                    Tap to Open Card
+                </button>
+            </div>
+        </div>
+
+        <!-- Revealed Canvas Stage -->
+        <div class="w-full max-w-3xl flex flex-col items-center space-y-5">
+            <div id="receiver-canvas-slot" class="w-full flex items-center justify-center"></div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs">
+                <button id="btn-receiver-sound" type="button" class="px-4 py-2 rounded-lg bg-[#232529] hover:bg-[#383A40] border border-[#383A40] text-[#D9DADC] font-semibold transition-colors">
+                    Sound: ON
+                </button>
+                <button id="btn-receiver-dl" type="button" class="px-4 py-2 rounded-lg bg-[#232529] hover:bg-[#383A40] border border-[#383A40] text-white font-semibold transition-colors">
+                    Save PNG
+                </button>
+                <button id="btn-receiver-back" type="button" class="px-4 py-2 rounded-lg bg-[#FFC93C] hover:bg-[#FFD566] text-[#2B2D31] font-bold transition-colors">
+                    Create Your Own
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/events.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/share.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

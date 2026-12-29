@@ -1,0 +1,74 @@
+:root {
+    --bg-main: #2B2D31;
+    --bg-card: #232529;
+    --bg-input: #1E2024;
+    --border-subtle: #383A40;
+    --text-silver: #D9DADC;
+    --text-muted: #94969C;
+    --accent-yellow: #FFC93C;
+    --accent-yellow-hover: #FFD566;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-silver);
+    font-family: 'Inter', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+}
+
+input[type="range"],
+input[type="checkbox"] {
+    accent-color: #FFC93C;
+}
+
+input[type="color"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch {
+    border: 1px solid #383A40;
+    border-radius: 6px;
+}
+
+/* Smooth Receiver Curtain Transition */
+#reveal-curtain {
+    transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+#reveal-curtain.is-opening {
+    opacity: 0;
+    transform: scale(1.06);
+    pointer-events: none;
+}
+
+.envelope-card {
+    animation: floatSoft 3.6s ease-in-out infinite;
+}
+
+.seal-pulse {
+    animation: sealGlow 2.4s ease-in-out infinite;
+}
+
+#receiver-canvas-slot canvas {
+    max-width: 100%;
+    max-height: 76vh;
+    width: auto;
+    height: auto;
+}
+
+@keyframes floatSoft {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes sealGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 201, 60, 0.45); }
+    50% { box-shadow: 0 0 0 14px rgba(255, 201, 60, 0); }
+}
